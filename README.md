@@ -27,12 +27,6 @@ It is designed for normal users, not only developers. You run one command, keep 
 
 ![InboxClone inbox](screenshots/inbox.jpeg)
 
-Suggested folder:
-
-```text
-screenshots/
-  inbox.jpeg
-```
 
 ## Before You Start
 
@@ -77,6 +71,25 @@ npm -v
 If both commands show version numbers, Node.js is ready.
 
 ## Step 2: Download InboxClone
+
+You can download InboxClone in either way.
+
+### Option A: Download ZIP
+
+1. Open `https://github.com/pldhiman/inboxclone`
+2. Click the green **Code** button.
+3. Click **Download ZIP**.
+4. Extract the ZIP file.
+5. Open the extracted folder.
+
+### Option B: Use Git
+
+If you have Git installed, run:
+
+```bash
+git clone https://github.com/pldhiman/inboxclone.git
+cd inboxclone
+```
 
 ### Windows
 
