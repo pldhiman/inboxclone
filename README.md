@@ -25,18 +25,13 @@ It is designed for normal users, not only developers. You run one command, keep 
 
 ## Screenshots
 
-Add your UI screenshots here before publishing to GitHub:
-
-```md
 ![InboxClone inbox](screenshots/inbox.jpeg)
-```
 
 Suggested folder:
 
 ```text
 screenshots/
-  inbox.png
-  email-reader.png
+  inbox.jpeg
 ```
 
 ## Before You Start
