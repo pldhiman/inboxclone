@@ -1,0 +1,40 @@
+{
+  "name": "InboxClone",
+  "version": "1.0.0",
+  "description": "Gmail email downloader, backup tool, and local archive viewer with fast IMAP export, search, folders, attachments, and zip download.",
+  "private": true,
+  "type": "commonjs",
+  "keywords": [
+    "gmail downloader",
+    "gmail email downloader",
+    "gmail backup",
+    "gmail archive",
+    "gmail exporter",
+    "imap downloader",
+    "email backup",
+    "local gmail viewer",
+    "download gmail emails",
+    "inbox clone",
+    "mailvault"
+  ],
+  "scripts": {
+    "download:gmail": "node scripts/download-mail.js",
+    "download:gmail:playwright": "DOWNLOAD_DRIVER=playwright node scripts/download-mail.js",
+    "download:gmail:imap": "DOWNLOAD_DRIVER=imap node scripts/download-mail.js",
+    "download:gmail:all": "MAX_EMAILS=15067 npm run download:gmail",
+    "download:gmail:categories": "DOWNLOAD_CATEGORIES=all npm run download:gmail",
+    "download:view": "node scripts/download-and-view.js",
+    "download:view:test": "node scripts/download-and-view.js test",
+    "start": "npm run download:view",
+    "test": "node scripts/download-and-view.js test",
+    "dev": "node server/dev-server.js",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "lucide-react": "^1.21.0",
+    "playwright": "^1.54.0",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "vite": "^8.1.0"
+  }
+}
