@@ -8,6 +8,30 @@ It is designed for normal users, not only developers. You run one command, keep 
 
 > InboxClone is not an official Google product. For legal or complete account archives, Google Takeout is still recommended.
 
+## Setup Index
+
+Follow these steps in order:
+
+1. [Install Node.js](#step-1-install-nodejs)
+2. [Download InboxClone](#step-2-download-inboxclone)
+3. [Install InboxClone](#step-3-install-inboxclone)
+4. [Enable IMAP in Gmail](#step-4-enable-imap-in-gmail)
+5. [Create a Google App Password](#step-5-create-a-google-app-password)
+6. [Create Your Settings File](#step-6-create-your-settings-file)
+7. [Test With 10 Emails](#step-7-test-with-10-emails)
+8. [Download All Emails](#step-8-download-all-emails)
+
+More sections:
+
+- [Download Gmail Categories](#download-gmail-categories)
+- [Where Emails Are Saved](#where-emails-are-saved)
+- [Using the Viewer](#using-the-viewer)
+- [Multiple Gmail Accounts](#multiple-gmail-accounts)
+- [Optional Browser Download Mode](#optional-browser-download-mode)
+- [Common Problems](#common-problems)
+- [Useful Commands](#useful-commands)
+- [Privacy](#privacy)
+
 ## What You Can Do
 
 - Download Gmail emails to your computer.
@@ -129,22 +153,92 @@ npm install
 
 ## Step 4: Enable IMAP in Gmail
 
-1. Open Gmail in your browser.
-2. Click the gear icon.
-3. Click **See all settings**.
-4. Open the **Forwarding and POP/IMAP** tab.
-5. Find **IMAP access**.
-6. Select **Enable IMAP**.
-7. Click **Save Changes**.
+InboxClone uses IMAP to download Gmail faster. You must enable IMAP once in Gmail settings.
+
+Short path:
+
+```text
+Forwarding and POP/IMAP → IMAP access → Enable IMAP → Save Changes
+```
+
+### Open Gmail IMAP Settings
+
+1. Open Gmail:
+
+```text
+https://mail.google.com
+```
+
+2. Make sure you are logged into the Gmail account you want to download.
+3. Click the **Settings gear icon** in the top-right corner.
+4. Click **See all settings**.
+5. Click the **Forwarding and POP/IMAP** tab.
+6. Scroll down to the section named **IMAP access**.
+
+### Turn IMAP On
+
+In **IMAP access**, choose:
+
+```text
+Enable IMAP
+```
+
+Then scroll to the bottom and click:
+
+```text
+Save Changes
+```
+
+Direct link:
+
+```text
+https://mail.google.com/mail/u/0/#settings/fwdandpop
+```
+
+After saving, Gmail may return you to the inbox. That is normal.
+
+If you use more than one Gmail account, make sure you are changing settings for the same account you want to download.
+
+Quick check:
+
+- Gear icon clicked
+- **See all settings** opened
+- **Forwarding and POP/IMAP** tab opened
+- **Enable IMAP** selected
+- **Save Changes** clicked
 
 ## Step 5: Create a Google App Password
 
-1. Open `https://myaccount.google.com/security`
-2. Turn on **2-Step Verification** if it is not already enabled.
-3. Open `https://myaccount.google.com/apppasswords`
-4. Create a new app password.
-5. Name it `InboxClone`.
-6. Google will show a 16-character password.
+Do not use your normal Gmail password. Google requires an **App Password** for IMAP.
+
+### Enable 2-Step Verification
+
+1. Open:
+
+```text
+https://myaccount.google.com/security
+```
+
+2. Find **2-Step Verification**.
+3. Turn it on if it is not already enabled.
+
+### Create the App Password
+
+1. Open:
+
+```text
+https://myaccount.google.com/apppasswords
+```
+
+2. Sign in if Google asks.
+3. Enter an app name like:
+
+```text
+InboxClone
+```
+
+4. Click **Create**.
+5. Google will show a 16-character password.
 
 Example:
 
@@ -152,11 +246,29 @@ Example:
 abcd efgh ijkl mnop
 ```
 
-Use it without spaces:
+Copy it and remove the spaces when you put it in `.env`:
 
 ```text
 abcdefghijklmnop
 ```
+
+Your `.env` should look like this:
+
+```env
+IMAP_USER=your-email@gmail.com
+IMAP_PASSWORD=abcdefghijklmnop
+```
+
+### If App Passwords Is Missing
+
+Check these common reasons:
+
+- 2-Step Verification is not enabled.
+- You are using a Google Workspace account where your admin disabled app passwords.
+- Your account uses passkeys/security keys only and Google is not showing app passwords.
+- You are logged into the wrong Google account.
+
+If it is a work/school account, ask your Google Workspace admin to allow IMAP and app passwords, or use the optional Playwright browser mode.
 
 ## Step 6: Create Your Settings File
 
